@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Krishna Lifestyle</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+.logo-circle{width:120px;height:120px;border-radius:9999px;overflow:hidden;border:4px solid white;box-shadow:0 4px 12px rgba(0,0,0,0.1);}
+.icon-box{width:48px;height:48px;display:grid;place-items:center;border-radius:12px;background:rgba(0,0,0,0.05);}
+.input{border:1px solid #e5e7eb;padding:.5rem .75rem;border-radius:12px;}
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+<script>
+const CONFIG={STORE_NAME:"Krishna Lifestyle",WHATSAPP_NUMBER:"917318318894",UPI:"krishna@upi",PHONE:"+91 7318318894",ADDRESS:"India",TAGLINE:"Premium T-Shirts • Stylish Jeans • Trendy Shoes",ADMIN_EMAIL:"krshnakant1@gmail.com",ADMIN_PASS:"kradmin",LS_PRODUCTS:"kr_products_v2",LS_SETTINGS:"kr_settings_v1"};
+</script>
+
+<!-- HEADER -->
+<header class="bg-gradient-to-r from-teal-500 to-cyan-500 text-white p-6">
+<div class="max-w-6xl mx-auto flex items-center gap-4">
+<div class="logo-circle bg-white/20 flex items-center justify-center"><img id="logoImg" src="https://via.placeholder.com/150x150.png?text=K+R" class="w-full h-full object-cover"></div>
+<div class="flex-1">
+<div class="flex justify-between items-center">
+<div>
+<h1 id="storeName" class="text-2xl font-extrabold">Krishna Lifestyle</h1>
+<p id="tagline" class="text-sm opacity-90">Premium T-Shirts • Stylish Jeans • Trendy Shoes</p>
+</div>
+<div class="text-right">
+<div class="text-sm">📞 <a id="phoneLink" href="tel:+917318318894" class="underline">+91 7318318894</a></div>
+<div class="text-sm mt-1">💬 <a id="waLink" href="#" target="_blank" class="underline">WhatsApp</a></div>
+</div>
+</div>
+<p class="mt-2 text-xs opacity-80">Free delivery India · Easy Returns · Secure Payment</p>
+</div>
+</div>
+</header>
+
+<main class="max-w-6xl mx-auto p-6 grid gap-6">
+<!-- HERO -->
+<section class="bg-white rounded-2xl shadow grid sm:grid-cols-2 overflow-hidden">
+<div class="p-8 flex flex-col justify-center">
+<h2 id="heroTitle" class="text-3xl font-bold mb-2">Welcome to Krishna Lifestyle</h2>
+<p id="heroTag" class="text-slate-600 mb-4">Premium कपड़े, किफायती दाम, देश भर में डिलीवरी।</p>
+<div class="flex gap-3">
+<button id="shopNow" class="px-4 py-2 rounded-xl bg-emerald-500 text-white">Shop Now</button>
+<button id="contactBtn" class="px-4 py-2 rounded-xl border bg-white">Contact</button>
+<button id="adminOpenBtn" class="px-4 py-2 rounded-xl border bg-white">Admin</button>
+</div>
+</div>
+<div class="p-6 flex items-center justify-center bg-gradient-to-tr from-slate-100 to-white">
+<img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=800&auto=format&fit=crop" class="w-full h-64 object-cover rounded-xl shadow">
+</div>
+</section>
+
+<!-- FEATURES -->
+<section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<div class="bg-white p-4 rounded-2xl flex items-center gap-4">
+<div class="icon-box"><svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6v6l4 2"/></svg></div>
+<div><div class="font-semibold">Fast Delivery</div><div class="text-xs text-slate-500">2–5 दिन</div></div>
+</div>
+<div class="bg-white p-4 rounded-2xl flex items-center gap-4">
+<div class="icon-box"><svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 3h18v18H3z"/></svg></div>
+<div><div class="font-semibold">Secure Payment</div><div class="text-xs text-slate-500">UPI, COD</div></div>
+</div>
+<div class="bg-white p-4 rounded-2xl flex items-center gap-4">
+<div class="icon-box"><svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 12c2.21 0 4-1.79 4-4S14.21 4 12 4 8 5.79 8 8s1.79 4 4 4z"/></svg></div>
+<div><div class="font-semibold">Easy Returns</div><div class="text-xs text-slate-500">7 दिन की रीटर्न पॉलिसी</div></div>
+</div>
+</section>
+
+<!-- PRODUCTS -->
+<section>
+<div class="flex justify-between items-center mb-3">
+<h3 class="text-lg font-semibold">Products</h3>
+<div class="flex gap-2">
+<input id="search" placeholder="Search products" class="input px-3 py-2 rounded-xl">
+<select id="category" class="input px-3 py-2 rounded-xl"><option value="all">All</option></select>
+<button id="exportJSONBtn" class="px-3 py-2 rounded-xl border">Export JSON</button>
+</div>
+</div>
+<div id="productsGrid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+</section>
+
+<!-- BUSINESS PROFILE -->
+<section class="bg-white p-6 rounded-2xl shadow grid sm:grid-cols-3 gap-4">
+<div class="flex flex-col items-center gap-3">
+<div class="logo-circle bg-white overflow-hidden"><img id="profilePic" src="https://via.placeholder.com/300x300.png?text=Krishna" class="w-full h-full object-cover"></div>
+<h4 id="bizName" class="font-bold">Krishna Lifestyle</h4>
+<p class="text-xs text-slate-500">Founder: Krishna Pandey</p>
+</div>
+<div class="sm:col-span-2">
+<h4 class="font-semibold mb-2">हमारे बारे में</h4>
+<p class="text-sm text-slate-600 mb-3">Premium quality T-shirts, Jeans, और shoes देशभर में। तेज़ डिलीवरी और आसान रिटर्न के साथ।</p>
+<div class="grid sm:grid-cols-2 gap-3 mt-2">
+<div><div class="text-xs text-slate-500">Location</div><div class="font-medium" id="bizLocation">India</div></div>
+<div><div class="text-xs text-slate-500">Contact</div>
+<div class="font-medium"><a id="bizPhone" href="tel:+917318318894" class="underline">+91 7318318894</a></div>
+<div class="text-xs">WhatsApp: <a id="bizWa" href="#" class="underline">Message</a></div>
+</div>
+</div>
+<div class="mt-4"><div class="text-xs text-slate-500">Payment</div><div class="font-medium">UPI: <span id="bizUpi">krishna@upi</span></div></div>
+</div>
+</section>
+
+<!-- CART -->
+<div id="cartDrawer" class="fixed right-4 bottom-4 w-96 bg-white p-4 rounded-2xl shadow-lg hidden z-50">
+<h3 class="font-semibold">🛒 मेरा कार्ट</h3>
+<div id="cartItems" class="mt-2 text-sm max-h-56 overflow-auto"></div>
+<div class="mt-3 flex justify-between font-semibold">Total <span id="cartTotal">₹0</span></div>
+<div class="mt-3 flex gap-2">
+<button id="checkoutBtn" class="px-3 py-2 rounded-xl bg-emerald-500 text-white flex-1">WhatsApp पर ऑर्डर करें</button>
+<button id="clearCart" class="px-3 py-2 rounded-xl border">Clear</button>
+</div>
+</div>
+
+<!-- ADMIN MODAL -->
+<div id="adminModal" class="fixed inset-0 bg-black/50 hidden items-start justify-center p-6 z-60">
+<div class="bg-white rounded-2xl max-w-3xl w-full p-6 mt-8">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-lg font-semibold">Admin Panel</h3>
+<button id="closeAdmin" class="px-3 py-2 rounded-xl border">Close</button>
+</div>
+
+<div id="adminLoginArea">
+<div class="max-w-sm">
+<label class="text-xs text-slate-500">Email</label>
+<input id="adminEmail" type="email" class="input w-full mt-1 mb-2" placeholder="Email">
+<label class="text-xs text-slate-500">Password</label>
+<input id="adminPass" type="password" class="input w-full mt-1 mb-2" placeholder="Password">
+<button id="adminLoginBtn" class="px-3 py-2 rounded-xl bg-emerald-500 text-white w-full">Login</button>
+</div>
+</div>
+
+<div id="adminContent" class="hidden">
+<!-- Admin Settings -->
+<h4 class="font-semibold mt-2">Store Settings</h4>
+<input id="setStoreName" class="input w-full mb-2" placeholder="Store Name">
+<input id="setPhone" class="input w-full mb-2" placeholder="Phone">
+<input id="setWa" class="input w-full mb-2" placeholder="WhatsApp">
+<input id="setUpi" class="input w-full mb-2" placeholder="UPI ID">
+<input id="setAddress" class="input w-full mb-2" placeholder="Address">
+<button id="saveSettings" class="px-3 py-2 rounded-xl bg-blue-600 text-white mb-4">Save Settings</button>
+
+<!-- Admin Products -->
+<h4 class="font-semibold mt-2">Add / Edit Product</h4>
+<input id="p_name" class="input w-full mb-2" placeholder="Name">
+<input id="p_category" class="input w-full mb-2" placeholder="Category">
+<input id="p_price" class="input w-full mb-2" placeholder="Price" type="number">
+<input id="p_mrp" class="input w-full mb-2" placeholder="MRP" type="number">
+<input id="p_stock" class="input w-full mb-2" placeholder="Stock" type="number">
+<input id="p_image" class="input w-full mb-2" placeholder="Image URL">
+<textarea id="p_description" class="input w-full mb-2" placeholder="Description"></textarea>
+<div class="flex gap-2">
+<button id="saveProductBtn" class="px-3 py-2 rounded-xl bg-emerald-500 text-white flex-1">Save Product</button>
+<button id="cancelEditBtn" class="px-3 py-2 rounded-xl border flex-1">Cancel</button>
+</div>
+<div class="mt-4">
+<button id="clearProductsBtn" class="px-3 py-2 rounded-xl border">Clear All Products</button>
+</div>
+</div>
+</div>
+</div>
+
+<footer class="mt-8 py-6 text-center text-sm text-slate-500">
+© <span id="fYear"></span> Krishna Lifestyle — All rights reserved.
+</footer>
+
+<script>
+// ====== LocalStorage & Data ======
+let PRODUCTS = JSON.parse(localStorage.getItem(CONFIG.LS_PRODUCTS))||[
+{id:'p1',name:'Premium T-Shirt',price:499,mrp:799,category:'T-Shirt',stock:25,image:'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=800&auto=format&fit=crop',description:'100% cotton, soft & breathable'},
+{id:'p2',name:'Slim Jeans',price:1199,mrp:1799,category:'Jeans',stock:12,image:'https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?q=80&w=800&auto=format&fit=crop',description:'Perfect fit, stretch fabric'},
+{id:'p3',name:'Casual Sneakers',price:1499,mrp:2299,category:'Shoes',stock:9,image:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=800&auto=format&fit=crop',description:'Lightweight everyday shoes'}
+];
+let SETTINGS = JSON.parse(localStorage.getItem(CONFIG.LS_SETTINGS))||{storeName:CONFIG.STORE_NAME,phone:CONFIG.PHONE,whatsapp:CONFIG.WHATSAPP_NUMBER,upi:CONFIG.UPI,address:CONFIG.ADDRESS,tagline:CONFIG.TAGLINE};
+let CART = [];
+
+// ====== Apply Settings ======
+function applySettings(){
+document.getElementById('storeName').innerText=SETTINGS.storeName;
+document.getElementById('tagline').innerText=SETTINGS.tagline;
+document.getElementById('heroTitle').innerText=SETTINGS.storeName;
+document.getElementById('heroTag').innerText=SETTINGS.tagline;
+document.getElementById('fYear').innerText=new Date().getFullYear();
+document.getElementById('phoneLink').href='tel:'+SETTINGS.phone;
+document.getElementById('bizPhone').href='tel:'+SETTINGS.phone;document.getElementById('bizPhone').innerText=SETTINGS.phone;
+document.getElementById('bizLocation').innerText=SETTINGS.address;
+document.getElementById('bizUpi').innerText=SETTINGS.upi;
+document.getElementById('waLink').href=`https://wa.me/${SETTINGS.whatsapp}?text=${encodeURIComponent('Hello '+SETTINGS.storeName+', I want to enquire about products.')}`;
+document.getElementById('bizWa').href=`https://wa.me/${SETTINGS.whatsapp}?text=${encodeURIComponent('Hello '+SETTINGS.storeName+', I want to enquire about products.')}`;
+document.getElementById('setStoreName').value=SETTINGS.storeName;
+document.getElementById('setPhone').value=SETTINGS.phone;
+document.getElementById('setWa').value=SETTINGS.whatsapp;
+document.getElementById('setUpi').value=SETTINGS.upi;
+document.getElementById('setAddress').value=SETTINGS.address;
+}
+applySettings();
+
+// ====== Render Products ======
+function renderProducts(list=PRODUCTS){
+const grid=document.getElementById('productsGrid');
+if(!list.length){grid.innerHTML='<div class="text-center py-8 text-slate-500">No products found</div>';return;}
+grid.innerHTML=list.map(p=>`
+<div class="bg-white p-4 rounded-2xl shadow-sm flex flex-col">
+<img src="${p.image}" class="w-full h-44 object-cover rounded-lg mb-3">
+<div class="flex-1">
+<div class="font-semibold">${p.name}</div>
+<div class="text-sm text-slate-500">${p.category}</div>
+<div class="mt-2 text-lg font-semibold">₹${p.price} <span class="text-sm line-through text-slate-400 ml-2">${p.mrp? '₹'+p.mrp:''}</span></div>
+<p class="text-xs text-slate-500 mt-2">${p.description||''}</p>
+</div>
+<div class="mt-3 flex gap-2">
+<button class="addBtn flex-1 px-3 py-2 rounded-xl bg-emerald-500 text-white" data-id="${p.id}">Add to Cart</button>
+<button class="px-3 py-2 rounded-xl border viewBtn" data-id="${p.id}">View</button>
+</div>
+</div>
+`).join('');
+document.querySelectorAll('.addBtn').forEach(b=>b.addEventListener('click',()=>{const prod=PRODUCTS.find(x=>x.id===b.dataset.id);addToCart(prod);}));
+document.querySelectorAll('.viewBtn').forEach(b=>b.addEventListener('click',()=>{const p=PRODUCTS.find(x=>x.id===b.dataset.id);alert(`${p.name}\n\nPrice: ₹${p.price}\n\n${p.description||''}`);}));
+}
+renderProducts();
+
+// ====== Cart ======
+function addToCart(prod){const f=CART.find(i=>i.id===prod.id);f?f.qty++:CART.push({...prod,qty:1});renderCart();showCart();}
+function renderCart(){const
